@@ -10,10 +10,7 @@ if (!accountSid || !authToken || !serviceSid) {
 
 const client = twilio(accountSid, authToken);
 
-/**
- * Send OTP to a phone number using Twilio Verify
- * @param {string} phoneNumber - e.g. '+911234567890'
- */
+
 const sendOtpToPhone = async (phoneNumber) => {
     try {
         if (!phoneNumber) throw new Error('Phone number is required');
@@ -32,11 +29,6 @@ const sendOtpToPhone = async (phoneNumber) => {
     }
 };
 
-/**
- * Verify OTP sent to a phone number
- * @param {string} phoneNumber - same number OTP was sent to
- * @param {string} otp - the OTP code entered by user
- */
 const verifyOtp = async (phoneNumber, otp) => {
     try {
         if (!phoneNumber || !otp) throw new Error('Phone number and OTP are required');
