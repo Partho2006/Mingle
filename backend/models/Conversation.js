@@ -1,0 +1,18 @@
+const mongoose = require('mongoose');
+
+const conversationSchema = new mongoose.Schema({
+    participants: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+    }],
+    lastMessage: {
+        type: {type: mongoose.Schema.Types.ObjectId, ref: 'Message'}
+    },
+    unreadCounts: {
+        type: Number,
+        default: 0,
+    }
+}, {timestamps: true});
+
+const Conversation = mongoose.model('Conversation', conversationSchema);
+module.exports = Conversation;
